@@ -6,14 +6,12 @@
 /*   By: spookier <spxxky.dev@gmail.com>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2023/01/11 13:36:47 by spookier           #+#    #+#             */
-/*   Updated: 2023/01/11 14:15:48 by spookier          ###   ########.fr       */
+/*   Updated: 2023/03/20 15:22:57 by spookier          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
-
-//join storage and buffer together
 char	*read_line(int fd, char *storage)
 {
 	char	*buffer;
@@ -23,7 +21,7 @@ char	*read_line(int fd, char *storage)
 	if (!buffer)
 		return (NULL);
 	bytes_read = 1;
-	while (!ft_strchr(storage, '\n') && bytes_read != 0)
+	while (ft_strchr(storage, '\n') == 0 && bytes_read != 0)
 	{
 		bytes_read = read(fd, buffer, BUFFER_SIZE);
 		if (bytes_read == -1)
